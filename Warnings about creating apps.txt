@@ -1,0 +1,27 @@
+
+Gradle ও Plugin ভার্সন (একই সেটআপ)
+Gradle Wrapper: 9.3.1 (gradle-9.3.1-bin.zip)
+AGP (Android Gradle Plugin): 9.1.1 (এতে Kotlin বিল্ট-ইন থাকে — আলাদা করে kotlin-android প্লাগইন দেবেন না)
+Kotlin ও Compose Plugin: 2.4.21 (org.jetbrains.kotlin.plugin.compose)
+Compose BOM: 2026.06.01
+KSP (দরকার হলে): 2.3.14 (পুরনো kapt ব্যবহার করবেন না)
+SDK ও Java সেটিংস
+compileSdk = 37, targetSdk = 37, minSdk = 24
+Java compatibility: VERSION_11
+সব ফাইল Kotlin DSL (.gradle.kts) ও gradle/libs.versions.toml দিয়ে বানাতে বলবেন (পুরনো Groovy build.gradle নয়)
+Gradle 9 সতর্কতা (এরর এড়াতে)
+android { } এর ভেতর পুরনো kotlinOptions { jvmTarget = ... } দেবেন না; দরকার হলে বাইরে kotlin { compilerOptions { ... } } ব্যবহার করতে বলবেন
+settings.gradle.kts-এ google() ও mavenCentral() ছাড়া পুরনো jcenter() ব্যবহার করবেন না
+শুধু যে লাইব্রেরি সত্যিই লাগবে সেটাই রাখতে বলবেন (অপ্রয়োজনীয় ডিপেনডেন্সি থাকলে বিল্ড ধীর হয় ও APK বড় হয়)
+দ্রুত বিল্ডের gradle.properties সেটিংস
+org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8
+org.gradle.parallel=true
+org.gradle.caching=true
+org.gradle.configuration-cache=true
+android.nonTransitiveRClass=true
+কোড, UI ও ক্র্যাশ-মুক্ত নিয়ম
+Kotlin + Jetpack Compose + Material 3 + enableEdgeToEdge() ও WindowInsets (safeDrawing) ব্যবহার
+MVVM (ViewModel + StateFlow + collectAsStateWithLifecycle), এবং progress = { state.value!! } এর মতো ফোর্স-আনর‍্যাপ (!!) না করা
+পারমিশন সতর্কতা: READ_EXTERNAL_STORAGE, READ_MEDIA_IMAGES, READ_MEDIA_VIDEO বাদ দিয়ে Android Photo Picker / SAF ব্যবহার করতে বলবেন
+আইকন ও সাইজ: বড় PNG সরাসরি না রেখে কমপ্রেসড WebP/ছোট PNG ব্যবহার, অ্যাডাপ্টিভ আইকনের মূল অংশ 66dp সেফ-জোনের ভেতরে রাখা, এবং রাউন্ড আইকন আলাদাভাবে গোল করে কাটা
+কোনো API key বা পাসওয়ার্ড কোডের ভেতরে হার্ডকোড করতে দেবেন না
